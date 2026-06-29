@@ -45,6 +45,7 @@
       --mf-blue:       #54a2d2;
       --mf-light:      #a9cee8;
       --mf-white:      #ffffff;
+      --mf-yellow:     #f5c518;
       --mf-font-title: 'Antonio', sans-serif;
       --mf-font-body:  'DM Sans', sans-serif;
     }
@@ -67,13 +68,10 @@
        ============================================================ */
     .mf-hero {
       flex: 1;
-      background:
-        radial-gradient(ellipse at 10% 20%, rgba(84, 162, 210, 0.18) 0%, transparent 55%),
-        radial-gradient(ellipse at 90% 85%, rgba(84, 162, 210, 0.08) 0%, transparent 50%),
-        var(--mf-navy);
+      background: var(--mf-white);
       display: flex;
-      align-items: center;
-      padding: 60px 24px;
+      align-items: flex-start;
+      padding: 36px 24px 48px;
     }
 
     .mf-hero-inner {
@@ -82,59 +80,49 @@
       width: 100%;
       display: grid;
       grid-template-columns: 1fr 440px;
-      gap: 72px;
-      align-items: center;
-    }
-
-    .mf-hero-label {
-      font-family: var(--mf-font-body);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--mf-blue);
-      margin-bottom: 20px;
-      display: block;
+      gap: 48px;
+      align-items: start;
     }
 
     .mf-hero h1 {
       font-family: var(--mf-font-title);
       font-size: clamp(38px, 5.5vw, 68px);
       font-weight: 700;
-      color: var(--mf-white);
+      color: var(--mf-navy);
       line-height: 1.06;
       letter-spacing: -0.5px;
       margin-bottom: 24px;
+      text-transform: uppercase;
     }
 
     .mf-hero h1 em {
       font-style: normal;
-      color: var(--mf-blue);
+      color: var(--mf-navy);
     }
 
     .mf-hero-subtitle {
       font-family: var(--mf-font-body);
       font-size: 19px;
-      color: var(--mf-light);
+      color: var(--mf-navy);
       line-height: 1.65;
-      margin-bottom: 16px;
+      margin-bottom: 20px;
       max-width: 480px;
     }
 
     .mf-hero-detail {
       font-family: var(--mf-font-body);
       font-size: 16px;
-      color: rgba(169, 206, 232, 0.7);
+      color: var(--mf-navy);
       line-height: 1.65;
       max-width: 440px;
-      margin-bottom: 32px;
+      margin-bottom: 20px;
     }
 
     .mf-benefit-label {
       font-family: var(--mf-font-body);
       font-size: 13px;
       font-weight: 700;
-      color: var(--mf-light);
+      color: var(--mf-navy);
       text-transform: uppercase;
       letter-spacing: 0.08em;
       margin-bottom: 14px;
@@ -150,7 +138,7 @@
     .mf-benefit-list li {
       font-family: var(--mf-font-body);
       font-size: 15px;
-      color: rgba(169, 206, 232, 0.85);
+      color: var(--mf-navy);
       padding-left: 24px;
       position: relative;
       line-height: 1.5;
@@ -159,7 +147,7 @@
       content: '✓';
       position: absolute;
       left: 0;
-      color: var(--mf-blue);
+      color: var(--mf-navy);
       font-weight: 700;
     }
 
@@ -167,26 +155,27 @@
        CARD FORM
        ============================================================ */
     .mf-form-card {
-      background: var(--mf-white);
+      background: var(--mf-navy);
       border-radius: 20px;
       padding: 40px 36px;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.15);
     }
 
     .mf-form-card-title {
       font-family: var(--mf-font-title);
       font-size: 24px;
       font-weight: 700;
-      color: var(--mf-navy);
+      color: var(--mf-white);
       line-height: 1.15;
-      margin-bottom: 8px;
+      margin-bottom: 28px;
       text-align: center;
+      text-transform: uppercase;
     }
 
     .mf-form-card-sub {
       font-family: var(--mf-font-body);
       font-size: 14px;
-      color: #5a7a90;
+      color: var(--mf-white);
       text-align: center;
       margin-bottom: 28px;
       line-height: 1.5;
@@ -354,13 +343,13 @@
     #mlb2-35881408.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-fieldRow.ml-last-item { margin: 0; }
     #mlb2-35881408.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-formContent { margin: 0 0 16px 0; width: 100%; }
     #mlb2-35881408.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-fieldRow input {
-      background-color: #f4f8fb !important; color: var(--mf-navy) !important;
-      border-color: var(--mf-light) !important; border-radius: 8px !important;
+      background-color: #ffffff !important; color: var(--mf-navy) !important;
+      border-color: rgba(255,255,255,0.3) !important; border-radius: 8px !important;
       border-width: 1px !important; font-family: var(--mf-font-body) !important;
       font-size: 15px !important; padding: 14px 16px !important;
       width: 100% !important; box-sizing: border-box !important;
     }
-    #mlb2-35881408.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-fieldRow input::placeholder { color: #8aa5b8 !important; }
+    #mlb2-35881408.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-fieldRow input::placeholder { color: #a0b4c4 !important; }
     #mlb2-35881408.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-checkboxRow { margin: 12px 0 16px 0; width: 100%; float: left; }
     #mlb2-35881408.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-checkboxRow label {
       display: flex !important; align-items: flex-start !important;
@@ -370,25 +359,26 @@
       position: static !important; opacity: 1 !important; z-index: auto !important;
       margin: 3px 0 0 0 !important; width: 16px !important; height: 16px !important;
       min-width: 16px !important; flex-shrink: 0 !important;
-      accent-color: #003a64; cursor: pointer;
+      accent-color: #f5c518; cursor: pointer;
     }
     #mlb2-35881408.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-checkboxRow .label-description::before,
     #mlb2-35881408.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-checkboxRow .label-description::after { display: none !important; }
     #mlb2-35881408.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-checkboxRow .label-description,
     #mlb2-35881408.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-checkboxRow .label-description p {
-      color: #6b8296 !important; font-family: var(--mf-font-body) !important;
+      color: rgba(255,255,255,0.6) !important; font-family: var(--mf-font-body) !important;
       font-size: 11px !important; line-height: 1.55 !important;
     }
-    #mlb2-35881408.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-checkboxRow .label-description p a { color: var(--mf-blue) !important; }
+    #mlb2-35881408.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-checkboxRow .label-description p a { color: rgba(255,255,255,0.85) !important; }
     #mlb2-35881408.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedSubmit { margin: 0; float: left; width: 100%; }
     #mlb2-35881408.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedSubmit button {
-      background-color: var(--mf-blue) !important; border-radius: 8px !important;
-      font-family: var(--mf-font-body) !important; font-size: 16px !important;
-      font-weight: 700 !important; padding: 16px !important; width: 100% !important;
-      letter-spacing: 0.5px; transition: background 0.3s ease, transform 0.3s ease !important;
+      background-color: var(--mf-yellow) !important; color: var(--mf-navy) !important;
+      border-radius: 8px !important; font-family: var(--mf-font-body) !important;
+      font-size: 16px !important; font-weight: 700 !important; padding: 16px !important;
+      width: 100% !important; letter-spacing: 0.5px;
+      transition: background 0.3s ease, transform 0.3s ease !important;
     }
     #mlb2-35881408.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedSubmit button:hover {
-      background-color: #3d8ab8 !important; transform: scale(1.02);
+      background-color: #e0b210 !important; transform: scale(1.02);
     }
     #mlb2-35881408.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody form { margin: 0; width: 100%; }
     #mlb2-35881408.ml-form-embedContainer .ml-form-embedWrapper .ml-form-successBody {
@@ -410,9 +400,7 @@
        CHI SIAMO
        ============================================================ */
     .mf-chisiamo {
-      background:
-        radial-gradient(ellipse at 85% 20%, rgba(84, 162, 210, 0.12) 0%, transparent 50%),
-        var(--mf-light);
+      background: var(--mf-navy);
       padding: 72px 24px;
     }
     .mf-chisiamo-inner {
@@ -427,13 +415,13 @@
       font-family: var(--mf-font-title);
       font-size: clamp(28px, 3.5vw, 44px);
       font-weight: 700;
-      color: var(--mf-navy);
+      color: var(--mf-yellow);
       margin-bottom: 24px;
     }
     .mf-chisiamo-copy p {
       font-family: var(--mf-font-body);
       font-size: 16px;
-      color: var(--mf-navy);
+      color: var(--mf-white);
       line-height: 1.75;
       margin-bottom: 16px;
     }
@@ -443,11 +431,11 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: var(--mf-navy);
-      color: var(--mf-light);
+      background: var(--mf-yellow);
+      color: var(--mf-navy);
       font-family: var(--mf-font-body);
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       padding: 10px 18px;
       border-radius: 100px;
     }
@@ -487,8 +475,8 @@
        RESPONSIVE
        ============================================================ */
     @media (max-width: 860px) {
-      .mf-hero-inner { grid-template-columns: 1fr; gap: 44px; }
-      .mf-hero { padding: 48px 24px 56px; }
+      .mf-hero-inner { grid-template-columns: 1fr; gap: 28px; }
+      .mf-hero { padding: 28px 24px 40px; }
       .mf-hero h1 { font-size: 38px; }
       .mf-hero-subtitle { font-size: 17px; }
       .mf-form-card { padding: 32px 24px; max-width: 480px; margin: 0 auto; width: 100%; }
@@ -548,7 +536,6 @@
 
       <!-- Copy -->
       <div class="mf-hero-copy">
-        <span class="mf-hero-label">Guida gratuita</span>
         <h1>Quanti conti dovresti <em>avere?</em></h1>
         <p class="mf-hero-subtitle">Tenere tutti i soldi in un unico conto non è mai una buona idea. Il disordine finanziario nasce anche dalla mente.</p>
         <p class="mf-benefit-label">Cosa trovi nella guida:</p>
@@ -634,7 +621,7 @@
         <img src="foto-libro.jpg" alt="Libro Maleducati Finanziari" style="width:140px;border-radius:8px;margin:16px auto;display:block;">
         <p>Dieci anni fa eravamo dei veri maleducati finanziari e non avevamo un metodo per gestire i nostri soldi.</p>
         <p>Abbiamo studiato, sperimentato, sbagliato. E alla fine costruito un sistema che funziona davvero nella vita reale.</p>
-        <p>Poi abbiamo deciso di diventare educatori finanziari per insegnarlo a chi ne aveva bisogno, perché purtroppo in Italia nessuno insegna educazione finanziaria davvero.</p>
+        <p>Poi abbiamo deciso di diventare educatori finanziari per insegnare questo sistema a chi ne aveva bisogno, perché purtroppo in Italia nessuno insegna educazione finanziaria davvero.</p>
         <p>Nella Guida sui Conti trovi consigli pratici per organizzare i tuoi soldi in modo semplice e senza stress.</p>
         <div class="mf-chisiamo-badge">&#9734; Educatori Finanziari Certificati AIEF</div>
       </div>
