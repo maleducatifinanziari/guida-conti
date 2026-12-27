@@ -287,6 +287,24 @@
       .mf-card { padding: 24px 20px; }
       .mf-hero { padding: 60px 20px; }
     }
+
+    /* ============================================================
+       INVITO: masterclass, poi corso
+       ============================================================ */
+    .mf-hero { padding-top: 48px; }
+    .mf-checkmark { margin-bottom: 20px; }
+    .mf-hero-subtitle { margin-bottom: 36px; }
+    .mf-invito {
+      background: var(--mf-white); color: var(--mf-navy); border-radius: 20px; border-top: 8px solid var(--mf-blue);
+      padding: 36px 32px; margin-bottom: 28px; box-shadow: 0 24px 64px rgba(0, 0, 0, .25);
+    }
+    .mf-invito[hidden] { display: none; }
+    .mf-invito h2 { font-family: var(--mf-font-title); font-size: clamp(26px, 4vw, 36px); line-height: 1.15; margin-bottom: 16px; text-wrap: balance; }
+    .mf-invito p { font-size: 17px; line-height: 1.6; margin-bottom: 10px; text-wrap: balance; }
+    .mf-bottone { display: block; margin-top: 22px; padding: 18px; border-radius: 12px; background: #f5c518; color: var(--mf-navy); font-size: 17px; font-weight: 700; text-align: center; text-decoration: none; }
+    .mf-bottone:hover { background: #e6b800; }
+    .mf-bottone:focus-visible { outline: 3px solid var(--mf-navy); outline-offset: 2px; }
+    @media (max-width: 560px) { .mf-invito { padding: 28px 20px; } .mf-hero { padding-top: 36px; } }
   </style>
 </head>
 
@@ -299,6 +317,24 @@
       <span class="mf-hero-label">Iscrizione completata</span>
       <h1>La tua Guida è <em>in arrivo!</em></h1>
       <p class="mf-hero-subtitle">Tra pochi istanti riceverai una mail con la Guida Gratuita.</p>
+
+      <!-- Invito alla masterclass: visibile fino a martedì 29 dicembre alle 18 -->
+      <div class="mf-invito" id="invito-masterclass" hidden>
+        <h2>Il 2027 può essere l'anno in cui risparmi per i tuoi progetti e costruisci la tua serenità economica</h2>
+        <p>Con la guida che ricevi via mail inizi a organizzare i tuoi soldi. È già un passo che fanno in pochi. Il difficile arriva dopo: a gennaio parti con tanti buoni propositi ma poi a marzo, se non hai un metodo, tra imprevisti, bollette e altre spese sparisce tutto.</p>
+        <p>Per questo abbiamo preparato una masterclass gratuita: <strong>«Come trovare l'equilibrio perfetto tra risparmiare e godersi la vita»</strong>. In 20 minuti ti spieghiamo il nostro metodo per organizzare le spese senza stress e mettere da parte tutti i mesi per i tuoi progetti.</p>
+        <p><strong>Resta visibile solo fino a martedì 29 dicembre alle 18.</strong></p>
+        <a class="mf-bottone" href="https://youtu.be/SZ7OE7WeQIA" target="_blank" rel="noopener">GUARDA LA MASTERCLASS</a>
+      </div>
+
+      <!-- Invito al corso: visibile dal 29 dicembre alle 18 al 3 gennaio (iscrizioni aperte) -->
+      <div class="mf-invito" id="invito-corso" hidden>
+        <h2>E se il 2027 fosse l'anno in cui non molli dopo un mese?</h2>
+        <p>Con la guida inizi a organizzare i tuoi soldi. Il difficile arriva dopo: portare avanti le buone abitudini anche quando arrivano bollette, imprevisti e giornate storte.</p>
+        <p>Per questo abbiamo creato <strong>«Il Tuo Budget a Prova di Bomba»</strong>, il percorso che unisce pratica e mentalità. Ti aiuta a risparmiare per i tuoi progetti in meno di 20 minuti a settimana, senza rinunciare ai piccoli piaceri della vita.</p>
+        <p><strong>Le iscrizioni chiudono domenica 3 gennaio alle 23:59.</strong></p>
+        <a class="mf-bottone" href="https://budget.maleducatifinanziari.com/?utm_source=thank-you&amp;utm_campaign=guida-conti">SCOPRI IL PERCORSO</a>
+      </div>
 
       <div class="mf-card">
         <div class="mf-card-title">Non trovi la mail?</div>
@@ -334,6 +370,21 @@
       Partita IVA: 13069380015 &mdash; Via Cardinale Maurilio Fossati 20, 10141 Torino (TO)
     </p>
   </footer>
+
+  <script>
+    (function () {
+      // Il riquadro cambia da solo con la data (ora italiana, a dicembre UTC+1):
+      // masterclass fino al 29 dicembre alle 18, poi corso fino al 3 gennaio, poi niente
+      var FINE_MASTERCLASS = Date.UTC(2026, 11, 29, 17, 0); // 29 dicembre 18:00
+      var FINE_CORSO       = Date.UTC(2027, 0, 3, 23, 0);   // 4 gennaio 00:00
+      var adesso = Date.now();
+      // Per le prove: aggiungere ?fase=masterclass, ?fase=corso o ?fase=chiuso all'indirizzo
+      var fase = (location.search.match(/fase=(masterclass|corso|chiuso)/) || [])[1]
+        || (adesso < FINE_MASTERCLASS ? 'masterclass' : adesso < FINE_CORSO ? 'corso' : 'chiuso');
+      var riquadro = document.getElementById('invito-' + fase);
+      if (riquadro) riquadro.hidden = false;
+    })();
+  </script>
 
 </body>
 </html>
